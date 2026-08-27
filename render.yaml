@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: societynotice-keepalive
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --threads 2"
+    envVars:
+      - key: KEEPALIVE_URLS
+        value: "https://your-app.onrender.com/health"   # <-- replace with your real SocietyNotice URL
+      - key: PING_INTERVAL_SECS
+        value: "600"
+      - key: KEEPALIVE_TIMEOUT
+        value: "20"
